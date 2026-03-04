@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col s12 m8 offset-m2">
+        <div class="card hoverable">
+            <div class="card-content">
+                <span class="card-title">Request Swap</span>
+                <p>You are requesting to learn: <strong>{{ requested_skill.title }}</strong> from {{
+                    requested_skill.user.username }}</p>
+                <p class="grey-text">{{ requested_skill.description }}</p>
+
+                <div class="divider" style="margin: 20px 0;"></div>
+
+                {% if user_has_skills %}
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn waves-effect waves-light" type="submit">Send Request
+                        <i class="material-icons right">send</i>
+                    </button>
+                    <a href="{% url 'home' %}" class="btn-flat right">Cancel</a>
+                </form>
+                {% else %}
+                <p class="red-text">You need to add at least one skill to your profile before requesting a swap.</p>
+                <a href="{% url 'skill_create' %}" class="btn">Add a Skill</a>
+                <a href="{% url 'home' %}" class="btn-flat">Back</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

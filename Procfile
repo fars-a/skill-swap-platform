@@ -1,0 +1,1 @@
+web: gunicorn skill_swap.wsgi

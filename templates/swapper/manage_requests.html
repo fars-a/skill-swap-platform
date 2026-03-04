@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col s12 m6">
+        <h5 class="center-align">Incoming Requests</h5>
+        {% if incoming_requests %}
+        {% for req in incoming_requests %}
+        <div class="card hoverable">
+            <div class="card-content">
+                <span class="card-title">{{ req.sender.username }} wants to learn {{ req.requested_skill.title }}</span>
+                <p><strong>They offer:</strong> {{ req.offered_skill.title|default:"Nothing specific" }}</p>
+                <p><strong>Message:</strong> {{ req.message|default:"No message" }}</p>
+                <p><strong>Status:</strong>
+                    <span
+                        class="{% if req.status == 'Accepted' %}green-text{% elif req.status == 'Declined' %}red-text{% else %}grey-text{% endif %}">
+                        {{ req.status }}
+                    </span>
+                </p>
+            </div>
+            {% if req.status == 'Pending' %}
+            <div class="card-action">
+                <a href="{% url 'request_action' req.id 'accept' %}" class="green-text text-darken-2">Accept</a>
+                <a href="{% url 'request_action' req.id 'decline' %}" class="red-text text-darken-2 right">Decline</a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="center-align">No incoming requests.</p>
+        {% endif %}
+    </div>
+
+    <div class="col s12 m6">
+        <h5 class="center-align">Sent Requests</h5>
+        {% if outgoing_requests %}
+        {% for req in outgoing_requests %}
+        <div class="card hoverable">
+            <div class="card-content">
+                <span class="card-title">To learn {{ req.requested_skill.title }} from {{ req.receiver.username
+                    }}</span>
+                <p><strong>You offered:</strong> {{ req.offered_skill.title|default:"Nothing specific" }}</p>
+                <p><strong>Message:</strong> {{ req.message|default:"No message" }}</p>
+                <p><strong>Status:</strong>
+                    <span
+                        class="{% if req.status == 'Accepted' %}green-text{% elif req.status == 'Declined' %}red-text{% else %}grey-text{% endif %}">
+                        {{ req.status }}
+                    </span>
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="center-align">No sent requests.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

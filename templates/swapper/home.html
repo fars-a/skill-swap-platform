@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4 class="center-align" style="margin-bottom: 30px;">Discover Skills</h4>
+{% if skills %}
+<div class="masonry-grid">
+    {% for skill in skills %}
+    <div class="masonry-item">
+        <div class="card hoverable">
+            <div class="card-content">
+                <span class="card-title">{{ skill.title }}</span>
+                <p><strong>Category:</strong> {{ skill.category }}</p>
+                <p><strong>Level:</strong> {{ skill.get_level_display }}</p>
+                <p><strong>By:</strong> {{ skill.user.username }}</p>
+                <p class="truncate">{{ skill.description }}</p>
+            </div>
+            <div class="card-action">
+                <a href="{% url 'request_swap' skill.id %}">Request Swap</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="center-align">
+    <p>No skills available to discover right now.</p>
+</div>
+{% endif %}
+{% endblock %}

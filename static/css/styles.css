@@ -1,0 +1,254 @@
+:root {
+    /* Light Mode Variables */
+    --bg-color: #f0f4f8;
+    --text-color: #1a202c;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-border: rgba(255, 255, 255, 0.5);
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --accent: #6b46c1;
+    /* Deep purple */
+    --accent-hover: #553c9a;
+    --gradient-bg: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 10px 15px -3px rgba(107, 70, 193, 0.1), 0 4px 6px -2px rgba(107, 70, 193, 0.05);
+}
+
+body.dark-mode {
+    /* Dark Mode Variables */
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+    --card-bg: rgba(30, 41, 59, 0.65);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --nav-bg: rgba(15, 23, 42, 0.85);
+    --accent: #8b5cf6;
+    /* Vibrant violet */
+    --accent-hover: #a78bfa;
+    --gradient-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 10px 25px -5px rgba(139, 92, 246, 0.25), 0 8px 10px -6px rgba(139, 92, 246, 0.1);
+}
+
+body {
+    background-image: var(--gradient-bg);
+    background-color: var(--bg-color);
+    background-attachment: fixed;
+    color: var(--text-color);
+    transition: background 0.4s ease-in-out, color 0.4s ease-in-out;
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* Glassmorphic Navbar */
+.custom-nav {
+    background-color: var(--nav-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05) !important;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.custom-nav .brand-logo {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-color) !important;
+    display: flex;
+    align-items: center;
+}
+
+.custom-nav .brand-logo i {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+.custom-nav ul a {
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.custom-nav ul a:hover {
+    color: var(--accent);
+    background-color: transparent !important;
+}
+
+/* Glassmorphic Cards */
+.card {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    color: var(--text-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-md) !important;
+}
+
+.card .card-title {
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.card .card-content {
+    border-radius: 0 0 16px 16px;
+    padding: 24px;
+}
+
+.card .card-content p {
+    margin-bottom: 8px;
+    color: var(--text-color);
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+.card .card-action {
+    background-color: transparent !important;
+    border-top: 1px solid var(--card-border) !important;
+    padding: 16px 24px;
+}
+
+.card .card-action a {
+    color: var(--accent) !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: filter 0.3s;
+}
+
+.card .card-action a:hover {
+    filter: brightness(1.2);
+}
+
+/* Beautiful Buttons */
+.btn,
+.btn-large {
+    background-color: var(--accent);
+    border-radius: 30px;
+    text-transform: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover,
+.btn-large:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+}
+
+/* Pinterest Masonry Grid */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 24px;
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 24px;
+    display: inline-block;
+    width: 100%;
+}
+
+@media (max-width: 992px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .masonry-grid {
+        column-count: 1;
+    }
+}
+
+/* Form Styles and Inputs */
+input[type=text],
+input[type=password],
+input[type=email],
+textarea.materialize-textarea {
+    color: var(--text-color) !important;
+    border-bottom: 1px solid var(--card-border) !important;
+    box-shadow: none !important;
+}
+
+input[type=text]:focus,
+input[type=password]:focus,
+input[type=email]:focus,
+textarea.materialize-textarea:focus {
+    border-bottom: 2px solid var(--accent) !important;
+    box-shadow: 0 1px 0 0 var(--accent) !important;
+}
+
+.input-field label {
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.input-field label.active {
+    color: var(--accent) !important;
+}
+
+.dropdown-content {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+}
+
+.dropdown-content li>a,
+.dropdown-content li>span {
+    color: var(--text-color);
+}
+
+.dropdown-content li:hover {
+    background-color: rgba(139, 92, 246, 0.1);
+}
+
+.select-dropdown.dropdown-trigger {
+    color: var(--text-color);
+    border-bottom: 1px solid var(--card-border);
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    color: var(--text-color);
+    letter-spacing: -0.5px;
+}
+
+/* Sidenav */
+.sidenav {
+    background-color: var(--bg-color);
+}
+
+.sidenav li>a {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.sidenav li>a>i {
+    color: inherit;
+}
